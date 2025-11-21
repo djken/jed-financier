@@ -39,9 +39,9 @@ export default function ServicesSection() {
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }} 
           whileInView={{ opacity: 1, scale: 1 }}
-          className="mt-24 bg-gradient-to-r from-blue-600 to-orange-500 rounded-2xl p-10 text-center text-white relative overflow-hidden"
+          className="mt-24 rounded-2xl p-10 text-center text-white relative overflow-hidden"
         >
-          <div className="absolute inset-0 bg-blue-800/10" />
+          {/* <div className="absolute inset-0 bg-blue-800/10" />
           <div className="relative z-10">
             <h3 className="text-2xl sm:text-3xl font-bold mb-4">Pas sûr du service qu'il vous faut ?</h3>
             <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto">
@@ -56,7 +56,37 @@ export default function ServicesSection() {
               <MessageCircle size={20} />
               <span>Réserver maintenant (gratuit)</span>
             </motion.button>
+          </div> */}
+          <div className="relative overflow-hidden rounded-2xl bg-gray-900 text-center py-16 px-8">
+          {/* Fond image pertinente (femme CPA professionnelle au bureau) */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1573164713712-03790a178651?w=1600&q=90')`
+            }}
+          />
+          
+          {/* Overlay bleu foncé semi-transparent pour contraste et lisibilité */}
+       <div className="absolute inset-0" />    {/* bg-gradient-to-br from-blue-900/90 via-blue-800/80 to-indigo-900/90 */}
+          <div className="relative z-10 max-w-4xl mx-auto">
+            <h3 className="text-3xl sm:text-4xl font-bold text-white mb-6 drop-shadow-lg">
+              Pas sûr du service qu'il vous faut ?
+            </h3>
+            <p className="text-blue-50 text-lg sm:text-xl mb-8 max-w-2xl mx-auto drop-shadow-md">
+              Profitez d'une consultation gratuite avec notre CPA pour identifier la meilleure solution.
+            </p>
+            
+            <motion.button 
+              whileHover={{ scale: 1.05 }} 
+              whileTap={{ scale: 0.98 }} 
+              onClick={() => scrollToSection('contact')}
+              className="bg-white text-blue-900 px-9 py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all inline-flex items-center space-x-3"
+            >
+              <MessageCircle size={24} />
+              <span>Réserver maintenant (gratuit)</span>
+            </motion.button>
           </div>
+        </div>
         </motion.div>
       </div>
     </section>

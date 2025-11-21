@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Award } from 'lucide-react';
 import { heroFeatures } from '@/lib/data';
 import { scrollToSection } from '@/lib/utils';
+import Image from 'next/image';
 
 export default function HeroSection({ heroY, heroOpacity }) {
   return (
@@ -31,7 +32,6 @@ export default function HeroSection({ heroY, heroOpacity }) {
           <span>CPA certifié • Service partout au Québec</span>
         </motion.div>
 
-
           {/* Title */}
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
@@ -50,7 +50,7 @@ export default function HeroSection({ heroY, heroOpacity }) {
             transition={{ delay: 0.4 }}
             className="text-xl text-blue-600 leading-relaxed max-w-2xl"
           >
-            Faites faire vos impôts par une professionnelle certifiée CPA pour maximiser vos gains dès aujourd’hui!
+            Faites faire vos impôts par une professionnelle certifiée CPA pour maximiser vos gains dès aujourd'hui!
           </motion.p>
 
           {/* Features Grid */}
@@ -108,7 +108,7 @@ export default function HeroSection({ heroY, heroOpacity }) {
           </motion.div>
         </motion.div>
 
-        {/* Trust Card */}
+        {/* Trust Card with Image */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }} 
           whileInView={{ opacity: 1, scale: 1 }} 
@@ -117,16 +117,48 @@ export default function HeroSection({ heroY, heroOpacity }) {
         >
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-orange-50 rounded-2xl blur-sm -z-10" />
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-blue-100">
-              <Award size={80} className="mx-auto text-orange-500 mb-6" />
+            <div className="bg-white rounded-2xl p-8 shadow-sm border border-blue-100 overflow-hidden">
+              {/* Professional Image */}
+              <div className="relative w-full h-48 mb-6 rounded-xl overflow-hidden">
+                <Image
+                  src="/accountant-hiring-scaled.jpeg" // Replace with your actual image path
+                  alt="Professionnelle CPA - Service financier de confiance"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
+                {/* Certification Badge */}
+                <div className="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+                  <Award size={24} className="text-orange-500" />
+                </div>
+              </div>
+              
               <h3 className="text-2xl font-bold text-center mb-4 text-blue-700">Excellence & Confiance</h3>
               <p className="text-blue-600 text-center text-lg mb-6">Un service pensé pour votre réussite financière</p>
+              
               <div className="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
                 <p className="text-sm text-blue-700 text-center italic">
                   « Service professionnel et personnalisé qui a dépassé mes attentes »
                 </p>
                 <p className="text-xs text-blue-600 text-center mt-2">- Client satisfait</p>
               </div>
+              
+              {/* Stats Row */}
+              {/* <div className="flex justify-between mt-6 pt-6 border-t border-blue-100">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-700">500+</div>
+                  <div className="text-xs text-blue-600">Clients satisfaits</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-orange-500">15+</div>
+                  <div className="text-xs text-blue-600">Ans d'expérience</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-700">98%</div>
+                  <div className="text-xs text-blue-600">Taux de réussite</div>
+                </div>
+              </div> */}
             </div>
           </div>
         </motion.div>
