@@ -146,9 +146,9 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-5xl md:text-6xl font-bold text-blue-800  mb-6"
+            className="text-5xl md:text-4xl font-bold text-blue-800  mb-6"
           >
-            Prenez contrôle de vos <span className="text-orange-500">finances</span>
+            Optimisez vos finances en toute <span className="text-orange-500">confiance</span>
           </motion.h1>
           
           <motion.p
@@ -157,7 +157,7 @@ export default function ServicesPage() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-xl md:text-2xl mb-8 text-blue-600 max-w-3xl mx-auto"
           >
-            Faites faire vos impôts par une professionnelle certifiée CPA pour maximiser vos gains dès aujourd'hui!
+            Services en comptabilité et fiscalité offerts par une CPA certifiée pour maximiser vos gains et planifier votre avenir.
           </motion.p>
 
           <motion.div
