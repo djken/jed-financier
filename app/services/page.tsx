@@ -129,7 +129,7 @@ export default function ServicesPage() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="bg-gradient-to-l from-indigo-200 text-white py-20 px-4"
+        className="bg-gradient-to-l from-indigo-200 text-white pt-26 px-4"
       >
         {/* bg-gradient-to-br from-blue-50 to-white */}
         <div className="max-w-7xl mx-auto text-center">
