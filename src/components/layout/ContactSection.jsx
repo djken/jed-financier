@@ -78,7 +78,8 @@ export default function ContactSection() {
           </div>
         </motion.div>
 
-        <div className="mt-10 lg:mt-0 w-full">
+        {/* FROZEN CONTACT FORM */}
+        <div className="mt-10 lg:mt-0 w-full pointer-events-none opacity-50">
           <ContactForm />
         </div>
       </div>

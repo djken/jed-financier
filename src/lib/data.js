@@ -76,10 +76,16 @@ export const stats = [
   { value: "25$", label: "À partir de", Icon: TrendingUp }
 ];
 
+// export const navItems = [
+//   { id: 'hero', label: 'Accueil', type: 'scroll' },
+//   { id: 'services', label: 'Services', type: 'scroll' },
+//   { id: 'contact', label: 'Contact', type: 'scroll' }
+// ];
+
 export const navItems = [
-  { id: 'hero', label: 'Accueil', type: 'scroll' },
-  { id: 'services', label: 'Services', type: 'scroll' },
-  { id: 'contact', label: 'Contact', type: 'scroll' }
+  { id: 'home', label: 'Accueil', url: '/' },
+  { id: 'services', label: 'Services', url: '/services' },
+  { id: 'contact', label: 'Contact', url: '/contact' }
 ];
 
 export const navItemsWithServicesPage = [
