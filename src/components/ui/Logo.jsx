@@ -14,7 +14,7 @@ export default function Logo({ onClick }) {
     >
       <div className="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center shadow-md bg-white">
         <Image
-          src="/logo.png"
+          src="/logo.png" 
           alt="JED logo"
           width={40}
           height={40}

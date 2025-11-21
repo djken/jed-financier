@@ -9,20 +9,22 @@ import { scrollToSection } from '@/lib/utils';
 
 export default function HeroSection({ heroY, heroOpacity }) {
   return (
-    <section id="hero" className="min-h-screen flex items-center relative pt-32 pb-24 bg-gradient-to-br from-blue-50 to-white">
-      <motion.div 
-        style={{ y: heroY, opacity: heroOpacity }} 
-        className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16 lg:gap-20 items-center"
+    <section
+      id="hero"
+      className="min-h-screen flex items-center relative pt-20 pb-16 sm:pt-28 sm:pb-20 bg-gradient-to-br from-blue-50 to-white"
+    >
+      <motion.div
+        style={{ y: heroY, opacity: heroOpacity }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center"
       >
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="space-y-10"
+          className="space-y-8"
         >
-          {/* Badge */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
@@ -32,45 +34,42 @@ export default function HeroSection({ heroY, heroOpacity }) {
             <span>CPA certifié • Service partout au Québec</span>
           </motion.div>
 
-          {/* Title */}
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-blue-800 leading-tight"
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold text-blue-800 leading-tight"
           >
             Prenez contrôle{' '}
             <span className="text-orange-500 block">de vos finances</span>
           </motion.h1>
 
-          {/* Description */}
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-xl text-blue-600 leading-relaxed max-w-2xl"
+            className="text-lg sm:text-xl text-blue-600 leading-relaxed max-w-2xl"
           >
             Faites faire vos impôts par une professionnelle certifiée CPA pour maximiser vos gains dès aujourd’hui!
           </motion.p>
 
-          {/* Features Grid */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
           >
             {heroFeatures.map((feature, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6 + i * 0.1 }}
                 whileHover={{ scale: 1.02 }}
-                className="flex items-center space-x-4 bg-white p-5 rounded-xl shadow-sm border border-blue-100"
+                className="flex items-center space-x-4 bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-blue-100"
               >
-                <div className={`w-12 h-12 ${feature.bgColor} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                  <feature.Icon className="text-white" size={24} />
+                <div className={`w-10 h-10 ${feature.bgColor} rounded-lg flex items-center justify-center flex-shrink-0`}>
+                  <feature.Icon className="text-white" size={22} />
                 </div>
                 <div>
                   <div className="font-semibold text-blue-700 text-base">{feature.title}</div>
@@ -80,27 +79,27 @@ export default function HeroSection({ heroY, heroOpacity }) {
             ))}
           </motion.div>
 
-          {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.0 }}
-            className="flex flex-col sm:flex-row gap-4 pt-8"
+            className="flex flex-col sm:flex-row gap-4 pt-6"
           >
-            <motion.button 
-              whileHover={{ scale: 1.02 }} 
-              whileTap={{ scale: 0.98 }} 
+            <motion.button type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => scrollToSection('contact')}
-              className="bg-gradient-to-r from-blue-500 to-orange-500 text-white px-8 py-4 rounded-lg font-semibold text-base shadow-sm hover:shadow-md flex items-center justify-center space-x-2 transition-all"
+              className="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-orange-500 text-white px-8 py-4 rounded-lg font-semibold text-base shadow-sm hover:shadow-md flex items-center justify-center space-x-2 transition-all"
             >
               <span>Prendre rendez-vous gratuit</span>
               <ArrowRight size={18} />
             </motion.button>
-            <motion.button 
-              whileHover={{ scale: 1.02 }} 
-              whileTap={{ scale: 0.98 }} 
+
+            <motion.button type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => scrollToSection('services')}
-              className="border border-blue-300 text-blue-600 px-8 py-4 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:border-orange-400 hover:text-orange-500 transition-colors"
+              className="w-full sm:w-auto border border-blue-300 text-blue-600 px-8 py-4 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:border-orange-400 hover:text-orange-500 transition-colors"
             >
               <span>Nos services</span>
               <ChevronDown size={18} className="animate-bounce" />
@@ -108,11 +107,10 @@ export default function HeroSection({ heroY, heroOpacity }) {
           </motion.div>
         </motion.div>
 
-        {/* Trust Card */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }} 
-          whileInView={{ opacity: 1, scale: 1 }} 
-          transition={{ duration: 0.8, delay: 0.4 }} 
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           className="hidden lg:block"
         >
           <div className="relative">
