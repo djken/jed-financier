@@ -1,151 +1,101 @@
-// // components/ui/ServiceCard.jsx
-
-// 'use client';
-
-// import { motion } from 'framer-motion';
-// import { CheckCircle, ArrowRight } from 'lucide-react';
-// import { useRouter } from 'next/navigation';
-
-// export default function ServiceCard({ service, index }) {
-//   const router = useRouter();
-
-//   const handleLearnMore = () => {
-//     router.push('/services');
-//   };
-
-//   return (
-//     <motion.div
-//       initial={{ opacity: 0, y: 40 }}
-//       whileInView={{ opacity: 1, y: 0 }}
-//       transition={{ delay: index * 0.1 }}
-//       whileHover={{ y: -8 }}
-//       className="group bg-white rounded-xl p-7 shadow-sm hover:shadow-md transition-all duration-300 border border-blue-100"
-//     >
-//       <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-orange-500 rounded-lg flex items-center justify-center mb-5 group-hover:scale-105 transition">
-//         <service.Icon className="text-white" size={28} />
-//       </div>
-      
-//       <h3 className="text-xl font-bold text-blue-800 mb-3">{service.title}</h3>
-      
-//       {service.price && (
-//         <p className="text-2xl font-bold text-orange-600 mb-3">À partir de {service.price}</p>
-//       )}
-      
-//       {service.partner && (
-//         <p className="text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full inline-block mb-3">
-//           {service.partner}
-//         </p>
-//       )}
-      
-//       {service.products && (
-//         <p className="text-sm font-medium text-blue-600 mb-3">{service.products}</p>
-//       )}
-      
-//       <p className="text-blue-600 mb-4 leading-relaxed">{service.desc}</p>
-      
-//       <p className="text-sm font-medium text-orange-600 mb-4 flex items-center">
-//         <CheckCircle size={16} className="mr-2" />
-//         {service.highlight}
-//       </p>
-      
-//       <button
-//       onClick={() => router.push("/services")}
-//       className="cursor-pointer w-full bg-blue-100 py-3 rounded-lg font-medium text-blue-800 
-//                 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-orange-500 
-//                 group-hover:text-white transition-all flex items-center justify-center space-x-2"
-//     >
-//       <span>En savoir plus</span>
-//       <ArrowRight className="group-hover:translate-x-1 transition-transform" size={16} />
-//     </button>
-
-//     </motion.div>
-//   );
-// }
-
-// components/ui/ServiceCard.jsx
-
 'use client';
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-export default function ServiceCard({ service, index }) {
+export default function ServiceCard({ service, index = 0 }) {
   const router = useRouter();
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay: index * 0.15 }}
-      whileHover={{ y: -16 }}
-      className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer"
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, delay: index * 0.15, ease: "easeOut" }}
+      whileHover={{ y: -12 }}
+      className="group relative overflow-hidden rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 hover:border-blue-200"
       onClick={() => router.push('/services')}
+      role="article"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && router.push('/services')}
     >
-      {/* Image principale – pleine largeur */}
-      <div className="relative h-80 sm:h-96 overflow-hidden">
+      {/* Hero Image with Gradient Overlay */}
+      <div className="relative h-80 sm:h-96 overflow-hidden bg-gray-100">
         <Image
-          src={service.imageUrl || "https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1200&q=90"}
+          src={service.imageUrl || "/placeholder-service.jpg"}
           alt={service.title}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover:scale-110"
           priority={index < 3}
         />
 
-        {/* Overlay dégradé sombre + titre en grand */}
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-900/40 to-transparent">
-          <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 text-white">
-            <h3 className="text-3xl sm:text-3xl font-bold mb-3 leading-tight drop-shadow-2xl">
+        {/* Gradient Overlay + Title + Price */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+          <div className="absolute bottom-0 left-0 right-0 p-8 pb-10 text-white">
+            <h3 className="text-2xl sm:text-3xl lg:text-3xl font-bold leading-tight tracking-tight mb-3 drop-shadow-2xl">
               {service.title}
             </h3>
 
-            {/* Prix en évidence */}
+            {/* Price - Prominent */}
             {service.price && (
-              <p className="text-2xl sm:text-3xl font-bold text-orange-400 drop-shadow-lg">
-                Dès {service.price}
+              <p className="text-2xl sm:text-3xl font-bold text-orange-400 drop-shadow-xl">
+                Dès <span className="text-3xl sm:text-4xl">{service.price}</span>
               </p>
             )}
 
-            {/* Highlight */}
+            {/* Highlight Feature */}
             {service.highlight && (
-              <p className="mt-4 text-lg sm:text-xl opacity-95 flex items-center">
-                <span className="text-2xl mr-3">✓</span>
-                {service.highlight}
-              </p>
+              <div className="mt-5 flex items-center gap-3 text-lg sm:text-xl font-medium opacity-95">
+                <CheckCircle2 size={8} className="text-emerald-400 flex-shrink-0" />
+                <span className="drop-shadow-md">{service.highlight}</span>
+              </div>
             )}
           </div>
         </div>
 
-        {/* Badge partenaire (optionnel) */}
+        {/* Partner Badge - Glassmorphism */}
         {service.partner && (
-          <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-sm text-blue-800 px-5 py-2 rounded-full font-bold text-sm shadow-lg">
-            En partenariat avec {service.partner}
+          <div className="absolute top-6 left-6 bg-white/20 backdrop-blur-lg border border-white/30 text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-xl">
+            Partenariat {service.partner}
           </div>
         )}
       </div>
 
-      {/* Contenu bas de carte – description + bouton */}
-      <div className="p-8 sm:p-10 space-y-6 bg-white">
-        <p className="text-lg text-blue-700 leading-relaxed">
+      {/* Card Content - Clean & Spacious */}
+      <div className="p-8 lg:p-10 space-y-1 bg-white">
+        {/* Description */}
+        <p className="text-base sm:text-lg text-gray-700 leading-relaxed line-clamp-4">
           {service.desc}
         </p>
 
+        {/* Products Tag */}
         {service.products && (
-          <p className="text-sm font-medium text-orange-600 bg-orange-50 px-4 py-2 rounded-full inline-block">
+          <span className="inline-block px-5 py-2 bg-orange-50 text-orange-700 font-medium text-sm rounded-full border border-orange-200">
             {service.products}
-          </p>
+          </span>
         )}
 
-        {/* Bouton stylé */}
+        {/* CTA Button - Modern Gradient */}
         <div className="pt-4">
-          <button className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-600 to-orange-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all group-hover:scale-105">
+          <a
+            href="/services"
+            className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-orange-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transform transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-orange-300 no-underline"
+            aria-label={`En savoir plus sur ${service.title}`}
+          >
             <span>En savoir plus</span>
-            <ArrowRight size={22} className="group-hover:translate-x-2 transition-transform" />
-          </button>
+            <ArrowRight
+              size={22}
+              className="transition-transform duration-300 group-hover/btn:translate-x-2"
+            />
+          </a>
         </div>
       </div>
-    </motion.div>
+
+      {/* Subtle hover glow effect */}
+      <div className="pointer-events-none absolute inset-0 rounded-3xl shadow-[0_0_40px_-10px_rgba(37,99,235,0.3)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    </motion.article>
   );
 }

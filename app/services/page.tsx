@@ -2,11 +2,15 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
+import { useRouter } from "next/navigation";
 
+// Types
 interface SubService {
   id: string;
   title: string;
   description: string;
+  features?: string[];
+  price?: string;
 }
 
 interface Service {
@@ -15,434 +19,588 @@ interface Service {
   description?: string;
   subServices?: SubService[];
   icon?: string;
+  category?: string;
+  highlight?: string;
+  gradient?: string;
+  features?: string[];
 }
+
+// Background images (high-quality, professional)
+const BACKGROUNDS = {
+  hero: "/images/13-bg-services.jpg",
+  services: "/images/14-bg-services.jpg",
+  contact: "/images/15-bg-services.jpg",
+};
 
 const services: Service[] = [
   {
     id: "tax",
     title: "Services d'Impôts",
     icon: "📊",
+    category: "Fiscalité",
+    highlight: "À partir de 25$",
+    gradient: "from-blue-600/20 to-purple-600/20",
     subServices: [
       {
         id: "individual",
         title: "Particuliers",
-        description: `Nous offrons un service complet de préparation et de soumission des déclarations d'impôts provinciales et fédérales pour les particuliers, à partir de 25 $. Nos experts vous accompagnent pour garantir la conformité de vos déclarations et optimiser vos économies fiscales. Avec notre aide, vous pouvez réduire le stress lié aux impôts et vous concentrer sur ce qui compte vraiment pour vous.`,
+        description: "Service complet de préparation et soumission des déclarations d'impôts provinciales et fédérales.",
+        features: [
+          "Optimisation des déductions et crédits",
+          "Déclaration électronique sécurisée",
+          "Accompagnement personnalisé",
+          "Support toute l'année"
+        ],
+        price: "25$"
       },
       {
         id: "business",
         title: "Entreprises",
-        description: `Notre service fiscal pour les entreprises couvre les impôts provinciaux et fédéraux, que vous soyez une petite entreprise ou une grande corporation. Nous vous aidons à simplifier vos obligations fiscales et à maximiser vos économies, tout en assurant la conformité avec la législation en vigueur. Confiez-nous vos impôts et concentrez-vous sur la croissance et le succès de votre entreprise.`,
+        description: "Gestion fiscale complète pour PME et grandes entreprises.",
+        features: [
+          "Impôts corporatifs et TPS/TVQ",
+          "Optimisation fiscale stratégique",
+          "Conformité réglementaire",
+          "Rapports financiers"
+        ],
+        price: "Sur devis"
       },
     ],
   },
   {
     id: "planning",
-    title: "Planification Fiscale et Financière",
+    title: "Planification Fiscale",
     icon: "📈",
-    description: `Nous proposons un accompagnement personnalisé pour gérer et sécuriser votre avenir financier. Nos conseillers expérimentés vous aident à : 
-
-• Élaborer un plan financier sur mesure adapté à vos objectifs à long terme.
-• Identifier les opportunités et minimiser les risques financiers.
-• Prendre des décisions éclairées pour bâtir un avenir solide et prospère.`,
+    category: "Conseil",
+    gradient: "from-emerald-500/20 to-cyan-500/20",
+    description: "Accompagnement personnalisé pour sécuriser votre avenir financier avec des stratégies éprouvées.",
+    features: [
+      "Plan financier sur mesure",
+      "Optimisation patrimoniale",
+      "Gestion des risques",
+      "Stratégies de retraite"
+    ]
   },
   {
     id: "insurance",
     title: "Assurance Habitation",
     icon: "🏠",
-    description: `En partenariat avec Industrielle Alliance, nous proposons des solutions d'assurance habitation complètes pour propriétaires et locataires. Nos services incluent : 
-
-• Protection de votre résidence, de ses occupants et de vos biens précieux.
-• Assistance personnalisée pour choisir la couverture optimale.
-• Devis clair et détaillé, avec des économies potentielles et des rabais exclusifs.
-
-Protégez votre maison tout en bénéficiant d'un service fiable et d'un tarif compétitif.`,
+    category: "Protection",
+    gradient: "from-orange-500/20 to-red-500/20",
+    description: "Solutions d'assurance habitation complètes en partenariat avec Industrielle Alliance.",
+    features: [
+      "Protection résidence et biens",
+      "Couverture sur mesure",
+      "Rabais exclusifs",
+      "Service sinistres 24/7"
+    ]
   },
   {
     id: "investments",
     title: "Épargne et Investissements",
     icon: "💰",
-    description: `Nous vous aidons à atteindre vos objectifs financiers à long terme grâce à une gamme complète de produits d'épargne et d'investissement :
-
-• REER : Préparez votre retraite tout en profitant d'avantages fiscaux immédiats.
-• REEE : Épargnez pour l'éducation de vos enfants avec les subventions gouvernementales.
-• CELI : Faites fructifier vos économies à l'abri de l'impôt.
-
-Nos conseillers vous accompagnent à chaque étape, que vous soyez novice ou investisseur expérimenté, pour construire une stratégie adaptée à votre situation et à vos objectifs.`,
+    category: "Croissance",
+    gradient: "from-amber-500/20 to-yellow-500/20",
+    description: "Stratégies d'investissement pour atteindre vos objectifs financiers à long terme.",
+    features: [
+      "REER avec avantages fiscaux",
+      "REEE avec subventions",
+      "CELI à l'abri de l'impôt",
+      "Portefeuille diversifié"
+    ]
   },
 ];
 
-// Animation variants with proper TypeScript types
+// Enhanced animations
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.2
     }
   }
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 60, scale: 0.9 },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.5,
-      ease: [0.25, 0.46, 0.45, 0.94]
+      duration: 0.8,
+      ease: [0.23, 1, 0.32, 1]
     }
   }
 };
 
-const accordionVariants: Variants = {
-  closed: {
-    height: 0,
-    opacity: 0,
+const floatVariants: Variants = {
+  initial: { y: 0 },
+  float: {
+    y: [-10, 10, -10],
     transition: {
-      duration: 0.3,
-      ease: [0.55, 0.085, 0.68, 0.53]
-    }
-  },
-  open: {
-    height: "auto",
-    opacity: 1,
-    transition: {
-      duration: 0.4,
-      ease: [0.25, 0.46, 0.45, 0.94]
+      duration: 4,
+      repeat: Infinity,
+      ease: "easeInOut"
     }
   }
-};
-
-const rotateVariants: Variants = {
-  closed: { rotate: 0 },
-  open: { rotate: 180 }
 };
 
 export default function ServicesPage() {
   const [openService, setOpenService] = useState<string | null>("tax");
   const [openSubService, setOpenSubService] = useState<string | null>("individual");
+  const router = useRouter();
+
+  // Navigation handlers
+  const handleContactClick = () => {
+    router.push('/contact');
+  };
+
+  const handleServicesClick = () => {
+    // Scroll to services section
+    const servicesSection = document.getElementById('services-section');
+    if (servicesSection) {
+      servicesSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleFinalCTAClick = () => {
+    router.push('/contact');
+  };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <motion.section 
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="bg-gradient-to-l from-indigo-200 text-white pt-26 px-4"
-      >
-        {/* bg-gradient-to-br from-blue-50 to-white */}
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block bg-orange-500 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          >
-            CPA certifié - Service partout au Québec
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-5xl md:text-4xl font-bold text-blue-800  mb-6"
-          >
-            Optimisez vos finances en toute <span className="text-orange-500">confiance</span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-xl md:text-2xl mb-8 text-blue-600 max-w-3xl mx-auto"
-          >
-            Services en comptabilité et fiscalité offerts par une CPA certifiée pour maximiser vos gains et planifier votre avenir.
-          </motion.p>
+    <div className="min-h-screen bg-slate-950">
+      {/* Hero Section with Stunning Background */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Animated Background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: `url(${BACKGROUNDS.hero})` }}
+        />
+        
+        {/* Animated Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-purple-900/30 to-orange-900/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+        
+        {/* Floating Particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(20)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 bg-white/10 rounded-full"
+              initial={{
+                x: Math.random() * 100 + 'vw',
+                y: Math.random() * 100 + 'vh',
+              }}
+              animate={{
+                y: [0, -100, 0],
+                opacity: [0, 1, 0],
+              }}
+              transition={{
+                duration: Math.random() * 10 + 10,
+                repeat: Infinity,
+                delay: Math.random() * 5,
+              }}
+            />
+          ))}
+        </div>
 
+        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-8"
+          >
+            {/* Animated Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full shadow-2xl"
+            >
+              <motion.div
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="w-2 h-2 bg-green-400 rounded-full"
+              />
+              <span className="text-white font-semibold text-sm">
+                CPA CERTIFIÉ • SERVICE PARTOUT AU QUÉBEC
+              </span>
+            </motion.div>
+
+            {/* Main Heading */}
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 1 }}
+              className="text-6xl md:text-8xl font-bold text-white mb-8 leading-tight"
+            >
+              <span className="bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent">
+                VOTRE
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+                SUCCÈS FINANCIER
+              </span>
+            </motion.h1>
+
+            {/* Subheading */}
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto leading-relaxed"
+            >
+              Expertise d'exception en comptabilité et fiscalité pour transformer 
+              vos ambitions financières en réalité tangible.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8"
+            >
+              {/* Consultation Gratuite Button - Goes to Contact Page */}
+              <motion.button
+                onClick={handleContactClick}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-blue-600 to-orange-600 hover:from-orange-600 hover:to-pink-700 text-white px-12 py-4 rounded-2xl font-bold text-lg shadow-2xl hover:shadow-orange-500/25 transition-all cursor-pointer"
+              >
+                {/* bg-gradient-to-r from-orange-500 to-pink-600 bg-gradient-to-r from-orange-500 to-amber-500 text-white */}
+                Consultation Gratuite
+              </motion.button>
+
+              {/* Nos Services Button - Scrolls to Services Section */}
+              <motion.button
+                onClick={handleServicesClick}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="border-2 border-white/30 text-white px-12 py-4 rounded-2xl font-bold text-lg backdrop-blur-sm hover:bg-white/10 transition-all cursor-pointer"
+              >
+                Nos Services
+              </motion.button>
+            </motion.div>
+          </motion.div>
+
+          {/* Scroll Indicator */}
+          <motion.div
+            variants={floatVariants}
+            initial="initial"
+            animate="float"
+            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          >
+            <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+              <motion.div
+                animate={{ y: [0, 12, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="w-1 h-3 bg-white/70 rounded-full mt-2"
+              />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services Section with Background - Added ID for anchor */}
+      <section id="services-section" className="relative py-32 overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: `url(${BACKGROUNDS.services})` }}
+        />
+        
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-slate-950/80" />
+        
+        {/* Animated Grid Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `linear-gradient(white 1px, transparent 1px),
+                             linear-gradient(90deg, white 1px, transparent 1px)`,
+            backgroundSize: '50px 50px'
+          }} />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4">
+          {/* Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="text-center mb-20"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="inline-block mb-6"
+            >
+              <span className="text-orange-400 font-bold text-lg tracking-widest uppercase">
+                Nos Prestations
+              </span>
+            </motion.div>
+            
+            <h2 className="text-5xl md:text-7xl font-bold text-white mb-8">
+              Services{" "}
+              <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+                d'Exception
+              </span>
+            </h2>
+            
+            <p className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+              Une gamme complète de solutions financières sur mesure, 
+              alliant innovation technologique et expertise humaine.
+            </p>
+          </motion.div>
+
+          {/* Services Grid */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           >
-            {[
-              { icon: "✓", title: "CPA Certifiés", desc: "Expertise reconnue" },
-              { icon: "💬", title: "Consultation gratuite", desc: "Sans engagement" },
-              { icon: "🔒", title: "Confidentialité absolue", desc: "Données 100% sécurisées" },
-              { icon: "💻", title: "Consultations en ligne", desc: "Partout au Québec" }
-            ].map((feature, index) => (
+            {services.map((service) => (
               <motion.div
-                key={feature.title}
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="text-center bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all duration-300"
+                key={service.id}
+                variants={cardVariants}
+                whileHover={{ y: -10, scale: 1.02 }}
+                className="group relative overflow-hidden rounded-3xl backdrop-blur-md bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-700"
               >
-                <div className="bg-orange-500 rounded-full animate-pulse text-[#1e2a45] w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
-                  {feature.icon}
+                {/* Animated Background Gradient */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                
+                {/* Service Content */}
+                <div className="relative z-10 p-8">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-center space-x-4">
+                      <motion.div
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        className="p-4 bg-white/10 rounded-2xl text-3xl backdrop-blur-sm border border-white/20"
+                      >
+                        {service.icon}
+                      </motion.div>
+                      <div>
+                        <h3 className="text-2xl font-bold text-white mb-2">
+                          {service.title}
+                        </h3>
+                        <div className="flex items-center gap-3">
+                          <span className="text-orange-400 text-sm font-semibold uppercase tracking-wide">
+                            {service.category}
+                          </span>
+                          {service.highlight && (
+                            <span className="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-500/30">
+                              {service.highlight}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={() => setOpenService(openService === service.id ? null : service.id)}
+                      className="p-3 bg-white/10 rounded-xl border border-white/20 hover:bg-white/20 transition-colors cursor-pointer"
+                    >
+                      <motion.div
+                        animate={{ rotate: openService === service.id ? 180 : 0 }}
+                        className="text-white text-lg"
+                      >
+                        ➔
+                      </motion.div>
+                    </motion.button>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-blue-100 text-lg leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+
+                  {/* Expanded Content */}
+                  <AnimatePresence>
+                    {openService === service.id && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="overflow-hidden"
+                      >
+                        {/* Features */}
+                        {service.features && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                            {service.features.map((feature, index) => (
+                              <motion.div
+                                key={feature}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.1 }}
+                                className="flex items-center space-x-3 text-blue-100"
+                              >
+                                <div className="w-2 h-2 bg-green-400 rounded-full flex-shrink-0" />
+                                <span className="text-sm">{feature}</span>
+                              </motion.div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Sub Services */}
+                        {service.subServices && (
+                          <div className="space-y-4">
+                            {service.subServices.map((sub) => (
+                              <motion.div
+                                key={sub.id}
+                                whileHover={{ scale: 1.01 }}
+                                className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all"
+                              >
+                                <div className="flex items-center justify-between mb-4">
+                                  <h4 className="text-xl font-semibold text-white">
+                                    {sub.title}
+                                  </h4>
+                                  {sub.price && (
+                                    <span className="text-orange-400 font-bold text-lg">
+                                      {sub.price}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-blue-100 mb-4">
+                                  {sub.description}
+                                </p>
+                                {sub.features && (
+                                  <div className="grid grid-cols-1 gap-2">
+                                    {sub.features.map((feature, index) => (
+                                      <div key={index} className="flex items-center space-x-3 text-sm text-blue-200">
+                                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full flex-shrink-0" />
+                                        <span>{feature}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </motion.div>
+                            ))}
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                <h3 className="font-bold text-blue-700 text-lg mb-1">{feature.title}</h3>
-                <p className="text-sm text-blue-600">{feature.desc}</p>
               </motion.div>
             ))}
           </motion.div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Services Section */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
+      {/* CTA Section with Background */}
+      <section className="relative py-32 overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: `url(${BACKGROUNDS.contact})` }}
+        />
+        
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-purple-900/50 to-orange-900/40" />
+        
+        {/* Animated Orbs */}
+        <div className="absolute inset-0 overflow-hidden">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.3, 0.6, 0.3],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
+          />
+          <motion.div
+            animate={{
+              scale: [1.2, 1, 1.2],
+              opacity: [0.4, 0.2, 0.4],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="space-y-8"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-[#1e2a45] mb-4">
-              Nos Services Professionnels
+            <h2 className="text-5xl md:text-7xl font-bold text-white mb-8">
+              Prêt à{" "}
+              <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+                Transformer
+              </span>
+              <br />
+              Votre Avenir Financier ?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Des solutions financières complètes pour particuliers et entreprises, 
-              conçues pour optimiser votre situation fiscale et sécuriser votre avenir.
+            
+            <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
+              Rejoignez des centaines de clients satisfaits qui ont déjà 
+              optimisé leur situation financière avec notre expertise.
             </p>
-          </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Services List */}
+            {/* Contact Info */}
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="space-y-6"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto"
             >
-              {services.map((service) => (
+              {[
+                { icon: "📞", label: "Téléphone", value: "(514) 746-6986" },
+                { icon: "💬", label: "Consultation", value: "Gratuite" },
+                { icon: "🌐", label: "Disponibilité", value: "Tout le Québec" }
+              ].map((item, index) => (
                 <motion.div
-                  key={service.id}
-                  variants={itemVariants}
-                  whileHover={{ y: -2 }}
-                  className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 hover:shadow-xl transition-all duration-300"
+                  key={item.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 + index * 0.1 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:border-white/40 transition-all cursor-pointer"
+                  onClick={handleContactClick}
                 >
-                  <motion.button
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full px-6 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors duration-200"
-                    onClick={() =>
-                      setOpenService(openService === service.id ? null : service.id)
-                    }
-                  >
-                    <div className="flex items-center space-x-4">
-                      <motion.div
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        className="p-3 bg-[#1e2a45] rounded-xl text-2xl text-[#d4af37]"
-                      >
-                        {service.icon}
-                      </motion.div>
-                      <h2 className="text-2xl font-bold text-[#1e2a45]">
-                        {service.title}
-                      </h2>
-                    </div>
-                    <motion.div
-                      variants={rotateVariants}
-                      initial="closed"
-                      animate={openService === service.id ? "open" : "closed"}
-                      className="text-[#d4af37] font-bold text-xl"
-                    >
-                      ▼
-                    </motion.div>
-                  </motion.button>
-
-                  <AnimatePresence>
-                    {openService === service.id && (
-                      <motion.div
-                        variants={accordionVariants}
-                        initial="closed"
-                        animate="open"
-                        exit="closed"
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 border-t border-gray-100 pt-4">
-                          {service.description && (
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              transition={{ delay: 0.2 }}
-                              className="prose prose-lg text-gray-700 leading-relaxed"
-                            >
-                              {service.description.split('\n').map((paragraph, index) => (
-                                <p key={index} className="mb-4">
-                                  {paragraph}
-                                </p>
-                              ))}
-                            </motion.div>
-                          )}
-
-                          {service.subServices && (
-                            <motion.div
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              transition={{ delay: 0.3 }}
-                              className="mt-6 space-y-4"
-                            >
-                              {service.subServices.map((sub) => (
-                                <motion.div
-                                  key={sub.id}
-                                  whileHover={{ scale: 1.02 }}
-                                  className="bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-[#FFAC1C] transition-all duration-300"
-                                >
-                                  <motion.button
-                                    whileTap={{ scale: 0.98 }}
-                                    className="w-full flex justify-between items-center text-left"
-                                    onClick={() =>
-                                      setOpenSubService(
-                                        openSubService === sub.id ? null : sub.id
-                                      )
-                                    }
-                                  >
-                                    <h3 className="text-xl font-semibold text-[#1e2a45]">
-                                      {sub.title}
-                                    </h3>
-                                    <motion.div
-                                      variants={rotateVariants}
-                                      initial="closed"
-                                      animate={openSubService === sub.id ? "open" : "closed"}
-                                      className="text-[#d4af37] font-bold text-lg"
-                                    >
-                                      ▼
-                                    </motion.div>
-                                  </motion.button>
-                                  <AnimatePresence>
-                                    {openSubService === sub.id && (
-                                      <motion.p
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: "auto" }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                        className="mt-3 text-gray-600 leading-relaxed overflow-hidden"
-                                      >
-                                        {sub.description}
-                                      </motion.p>
-                                    )}
-                                  </AnimatePresence>
-                                </motion.div>
-                              ))}
-                            </motion.div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div className="text-2xl mb-2">{item.icon}</div>
+                  <div className="text-white font-semibold">{item.label}</div>
+                  <div className="text-orange-300 font-bold">{item.value}</div>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Sidebar - Contact & Features */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="space-y-8"
+            {/* Final CTA */}
+            <motion.button
+              onClick={handleFinalCTAClick}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ delay: 0.8, duration: 0.5 }}
+              className="bg-gradient-to-r from-blue-600 to-orange-600 hover:from-orange-600 hover:to-pink-700 text-white px-16 py-6 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-orange-500/30 transition-all cursor-pointer"
             >
-              {/* Excellence & Trust Card */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                className="bg-white-800 rounded-2xl shadow-lg p-8 text-white"
-              >
-                <h3 className="text-2xl font-bold mb-2 text-[#1e2a45]">Excellence & Confiance</h3>
-                <p className="text-gray-900 mb-6">
-                  Un service pensé pour votre réussite financière
-                </p>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                  className="bg-white/10 rounded-xl p-6 backdrop-blur-sm"
-                >
-                  <p className="text-lg italic mb-4 text-gray-500">
-                    « Service professionnel et personnalisé qui a dépassé mes attentes »
-                  </p>
-                  <p className="text-gray-800 font-semibold">- Client satisfait</p>
-                </motion.div>
-              </motion.div>
-
-              {/* Contact Card */}
-              <motion.div
-                whileHover={{ y: -5 }}
-                className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300"
-              >
-                <h3 className="text-2xl font-bold text-[#1e2a45] mb-4">
-                  Consultation Gratuite
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Discutons de vos besoins financiers sans engagement. Notre équipe 
-                  d'experts CPA est à votre disposition pour vous accompagner.
-                </p>
-                <div className="space-y-4">
-                  <motion.div
-                    whileHover={{ x: 5 }}
-                    className="flex items-center space-x-3"
-                  >
-                    <div className="p-2 bg-green-100 rounded-lg text-lg">
-                      💻
-                    </div>
-                    <span className="text-gray-700">Consultations en ligne disponibles</span>
-                  </motion.div>
-                  <motion.div
-                    whileHover={{ x: 5 }}
-                    className="flex items-center space-x-3"
-                  >
-                    <div className="p-2 bg-blue-100 rounded-lg text-lg">
-                      🛡️
-                    </div>
-                    <span className="text-gray-700">Service partout au Québec</span>
-                  </motion.div>
-                </div>
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="mt-6 p-4 bg-gradient-to-r from-blue-600 to-orange-500 rounded-xl cursor-pointer"
-                >
-                  <p className="text-lg font-semibold text-white text-center">
-                    📞 (514) 746-6986
-                  </p>
-                </motion.div>
-              </motion.div>
-
-              {/* Features Card */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                className="bg-gradient-to-br from-[#0000] to-[#ee7039] rounded-2xl shadow-lg p-8 text-[#1e2a45]"
-              >
-                <h3 className="text-2xl font-bold mb-6">Pourquoi Nous Choisir?</h3>
-                <div className="space-y-4">
-                  {[
-                    "CPA Certifiés et Expérimentés",
-                    "Confidentialité Absolue",
-                    "Service Personnalisé",
-                    "Tarifs Compétitifs"
-                  ].map((feature, index) => (
-                    <motion.div
-                      key={feature}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.7 + index * 0.1 }}
-                      className="flex items-center space-x-3"
-                    >
-                      <motion.span
-                        whileHover={{ scale: 1.2, rotate: 180 }}
-                        transition={{ duration: 0.2 }}
-                        className="text-[#1e2a45] text-xl"
-                      >
-                        ✓
-                      </motion.span>
-                      <span className="font-medium">{feature}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
+              Commencer Maintenant
+            </motion.button>
+          </motion.div>
         </div>
       </section>
     </div>

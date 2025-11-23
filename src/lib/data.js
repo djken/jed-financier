@@ -4,8 +4,6 @@ import {
   FileText, Building2, TrendingUp, Home, PiggyBank,
   Users, Award, Star, Shield, Clock, MessageCircle
 } from 'lucide-react';
-
-// export const services = [
 //   { 
 //     Icon: Users, 
 //     title: "Assurance vie", 
@@ -76,55 +74,55 @@ export const services = [
     title: "Assurance vie",
     desc: "Garantit un soutien économique à votre famille en cas d’imprévu.",
     highlight: "Protection financière pour vos proches",
-    imageUrl: "https://images.unsplash.com/photo-1580480055271-6d7909c9c25e?w=1600&q=90" // Famille heureuse protégée
+    imageUrl: "/images/02-bg-assur.jpeg" // Famille heureuse protégée
   },
   {
     title: "Assurance hypothécaire",
     desc: "Protège votre hypothèque en cas de décès, maladie ou incapacité.",
     highlight: "Sécurisez votre maison et votre prêt",
-    imageUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=90" // Belle maison québécoise avec clé
+    imageUrl: "/images/05-bg-assur.jpeg" // Belle maison québécoise avec clé
   },
   {
     title: "Assurance maladie grave",
     desc: "Versement forfaitaire en cas de diagnostic d’une maladie grave.",
     highlight: "Un soutien lors des moments difficiles",
-    imageUrl: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=90" // Main réconfortante (émotion + confiance)
+    imageUrl: "/images/04-bg-assur.jpeg" // Main réconfortante (émotion + confiance)
   },
   {
     title: "Assurance invalidité",
     desc: "Vous aide à maintenir votre niveau de vie si vous ne pouvez plus travailler.",
     highlight: "Revenu assuré en cas d’incapacité",
-    imageUrl: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&q=90" // Personne en réadaptation avec soutien
+    imageUrl: "/images/06-bg-assur.jpeg" // Personne en réadaptation avec soutien
   },
   {
     title: "Assurance auto et habitation",
     desc: "Couverture personnalisée pour votre véhicule et votre résidence.",
     highlight: "Protection adaptée à vos biens",
-    imageUrl: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1600&q=90" // Maison + voiture assurées (très propre)
+    imageUrl: "/images/06-bg-assur-auto.jpg" // Maison + voiture assurées (très propre)
   },
   {
     title: "REER – CELI – CELIAPP",
     desc: "Accompagnement pour sélectionner le meilleur produit selon vos objectifs.",
     highlight: "Choix du bon compte d’épargne",
-    imageUrl: "https://images.unsplash.com/photo-1579621970588-5cb5b7c436af?w=1600&q=90" // Graphique de croissance + billets (épargne)
+    imageUrl: "/images/07-bg-etat-financier.jpg" // Graphique de croissance + billets (épargne)
   },
   {
     title: "Préparation d’impôt",
     desc: "Service complet pour particuliers afin de maximiser vos retours.",
     highlight: "Déclarations optimisées et conformes",
-    imageUrl: "https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1600&q=90" // CPA femme qui travaille sur déclarations
+    imageUrl: "/images/09-bg-import.jpg" // CPA femme qui travaille sur déclarations
   },
   {
     title: "Impôts pour entreprises (TPS, TVQ, etc.)",
     desc: "Optimisation et conformité pour sociétés, travailleurs autonomes et PME.",
     highlight: "Gestion fiscale professionnelle",
-    imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1600&q=90" // Calculs fiscaux entreprise + rapports
+    imageUrl: "/images/10-bg-import-entreprise.jpg" // Calculs fiscaux entreprise + rapports
   },
   {
     title: "Tenue de livres & Préparation des états financiers",
     desc: "États financiers complets, clairs et conformes aux normes.",
     highlight: "Rapports fiables pour de meilleures décisions",
-    imageUrl: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1600&q=90" // États financiers propres sur écran
+    imageUrl: "/images/08-bg-livre-.jpg" // États financiers propres sur écran
   }
 ];
 

@@ -3,14 +3,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, AlertCircle } from 'lucide-react';
 import ContactForm from '../ui/ContactForm';
 import { contactInfo } from '@/lib/data';
 
 export default function ContactSection() {
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Fond image professionnelle (femme CPA souriante et confiante) */}
+      {/* Fond image professionnelle */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
@@ -18,8 +18,8 @@ export default function ContactSection() {
         }}
       />
       
-      {/* Overlay dégradé élégant pour lisibilité + ambiance premium */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-blue-900/90 to-indigo-900/95" />
+      {/* Overlay dégradé élégant */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-gray-900/85 to-indigo-900/90" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h1
@@ -33,7 +33,7 @@ export default function ContactSection() {
         </motion.h1>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20">
-          {/* Colonne gauche – Infos contact */}
+          {/* Colonne gauche – Infos contact (Fully Functional) */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -53,7 +53,7 @@ export default function ContactSection() {
             <div className="space-y-6">
               <a 
                 href={`tel:${contactInfo.phone}`}
-                className="flex items-center space-x-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:border-orange-400/50 transition-all group"
+                className="flex items-center space-x-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:border-orange-400/50 transition-all group cursor-pointer"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition">
                   <Phone className="text-white" size={28} />
@@ -66,7 +66,7 @@ export default function ContactSection() {
 
               <a 
                 href={`mailto:${contactInfo.email}`}
-                className="flex items-center space-x-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:border-orange-400/50 transition-all group"
+                className="flex items-center space-x-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 hover:border-orange-400/50 transition-all group cursor-pointer"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition">
                   <Mail className="text-white" size={28} />
@@ -91,7 +91,7 @@ export default function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Colonne droite – Formulaire */}
+          {/* Colonne droite – Formulaire Frozen */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -99,9 +99,45 @@ export default function ContactSection() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-10 lg:mt-0"
           >
-            {/* Tu pourras remettre pointer-events-auto et enlever l’opacité quand le formulaire sera prêt */}
-            <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 sm:p-10 lg:p-12">
-              <ContactForm />
+            <div className="relative">
+              {/* Frozen Form Container */}
+              <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 sm:p-10 lg:p-12 opacity-60 pointer-events-none">
+                <ContactForm />
+              </div>
+              
+              {/* Overlay Message */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5, duration: 0.5 }}
+                  className="bg-white/95 backdrop-blur-sm border-2 border-orange-400/50 rounded-2xl p-6 mx-4 shadow-2xl text-center max-w-sm"
+                >
+                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <AlertCircle className="text-orange-500" size={32} />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">
+                    Formulaire Temporairement Désactivé
+                  </h3>
+                  <p className="text-gray-600 text-sm mb-4">
+                    Veuillez nous contacter par téléphone ou email pour le moment.
+                  </p>
+                  <div className="flex space-x-3 justify-center">
+                    <a 
+                      href={`tel:${contactInfo.phone}`}
+                      className="bg-orange-500 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-colors pointer-events-auto"
+                    >
+                      📞 Appeler
+                    </a>
+                    <a 
+                      href={`mailto:${contactInfo.email}`}
+                      className="bg-blue-500 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-blue-600 transition-colors pointer-events-auto"
+                    >
+                      ✉️ Email
+                    </a>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
