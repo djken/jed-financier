@@ -36,7 +36,7 @@ export default function ServicesSection() {
         <motion.div 
           initial={{ opacity: 0, y: 40 }} 
           whileInView={{ opacity: 1, y: 0 }} 
-          transition={{ duration: 0.7, type: "spring" }}
+          transition={{ duration: 0.5, type: "spring" }}
           className="text-center mb-24"
         >
           <motion.div
@@ -92,7 +92,7 @@ export default function ServicesSection() {
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.3 }}
           className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mb-8"
         >
           {services.map((service, i) => (
@@ -105,7 +105,7 @@ export default function ServicesSection() {
           initial={{ opacity: 0, y: 40 }} 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="mt-28 rounded-3xl overflow-hidden relative group"
         >
           {/* Background with Gradient Overlay */}
@@ -174,7 +174,7 @@ export default function ServicesSection() {
               <motion.div 
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
+                transition={{ delay: 0.4 }}
                 className="flex flex-wrap justify-center gap-6 mt-10 text-white/80 text-sm"
               >
                 <div className="flex items-center space-x-2">
