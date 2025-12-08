@@ -2,13 +2,14 @@
 
 'use client';
 
+import Link from 'next/link';
 import { navItems, contactInfo } from '@/lib/data';
-import { scrollToSection } from '@/lib/utils';
 
 export default function Footer() {
   return (
     <footer className="bg-gradient-to-br from-blue-950 to-blue-800 text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10">
+        
         {/* Company Info */}
         <div className="md:col-span-2">
           <div className="flex items-center space-x-3 mb-6">
@@ -30,17 +31,17 @@ export default function Footer() {
           <ul className="space-y-3 text-blue-200 text-base">
             {navItems.map((item) => (
               <li key={item.id}>
-                <button 
-                  onClick={() => scrollToSection(item.id)} 
-                  className="hover:text-orange-300 transition-colors"
+                <Link 
+                  href={item.url}
+                  className="hover:text-orange-300 transition-colors cursor-pointer"
                 >
                   {item.label}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
-        
+
         {/* Contact */}
         <div>
           <h4 className="font-bold text-lg mb-6">Contact</h4>
@@ -50,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      
+
       {/* Copyright */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 mt-8 border-t border-blue-700 text-center text-blue-300 text-sm">
         © 2025 JED Services Financiers inc. Tous droits réservés.

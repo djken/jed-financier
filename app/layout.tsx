@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <AnimatedBackground />
         <Header />
-        <main>{children}</main>
+          <main>{children}</main>
         <Footer />
       </body>
     </html>
