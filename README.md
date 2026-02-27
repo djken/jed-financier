@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JED Financier
 
-## Getting Started
+JED Financier is a professional landing page for a CPA-led financial services firm based in Quebec. It offers a comprehensive overview of financial products and tax services, providing a modern and responsive user interface to help clients take control of their finances.
 
-First, run the development server:
+## 🚀 Features
+
+- **Dynamic Hero Section**: Interactive entrance with smooth animations and clear calls to action.
+- **Service Catalog**: Detailed overview of insurance products (Life, Mortgage, Disability), investment accounts (RRSP, TFSA), and accounting services (Tax preparation, Bookkeeping).
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewing.
+- **Interactive UI**: Animated background elements and smooth transitions using Framer Motion.
+- **Contact Integration**: Easy-to-find contact information and consultation booking.
+- **Theming**: Support for light and dark modes.
+
+## 🛠️ Technology Stack
+
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
+- **Library**: [React 19](https://reactjs.org/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Components**: [Radix UI](https://www.radix-ui.com/)
+- **Linter**: [ESLint](https://eslint.org/)
+- **Deployment**: [Netlify](https://www.netlify.com/)
+
+## 📦 Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- npm / pnpm / yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd jed-financier
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   pnpm install
+   ```
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create an optimized production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is configured for deployment on **Netlify**. It uses the `@netlify/plugin-nextjs` to optimize Next.js performance on the platform.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is private and all rights are reserved.
